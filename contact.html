@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Portfolio</title>
+    <link rel="stylesheet" href="frontend/assets/css/style.css">
+    <link rel="stylesheet" href="frontend/assets/css/contact.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="index.html">{ <span>Vanshika Singla</span> }</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html#skills">Skills & Experience</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="extraactivities.html">Achievements</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="extraactivities.html">Extra Curricular</a></li>
+                <li><a href="contact.html" class="active">Contact Me</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-container">
+        
+        <section id="contact-hero">
+            <p class="section-subtitle">Get In Touch</p>
+            <h1 class="gradient-text">Let's Build Something Together</h1>
+            <p class="contact-intro">
+                Whether you have a question, want to collaborate on a full-stack project, or just want to say hi, my inbox is always open.
+            </p>
+        </section>
+
+        <div class="contact-layout">
+            <div class="contact-info">
+                <h3>Direct Connection</h3>
+                <p>Feel free to reach out directly via email or check out my professional profiles online.</p>
+                
+                <div class="info-links">
+                    <a href="mailto:vanshikasingla0512@gmail.com" class="info-item">
+                        <i class="fa-solid fa-envelope icon"></i> vanshikasingla0512@gmail.com
+                    </a>
+                    <a href="https://github.com/vanshikasingla419" target="_blank" rel="noreferrer" class="info-item">
+                        <i class="fa-brands fa-github icon"></i> github.com/vanshikasingla419
+                    </a>
+                    <a href="https://linkedin.com/in/vanshika-singla-406709344" target="_blank" rel="noreferrer" class="info-item">
+                        <i class="fa-brands fa-linkedin icon"></i> linkedin.com/in/vanshika-singla-406709344
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <form id="portfolio-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" placeholder="Hey, loved your portfolio! Let's talk about..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p class="footer-logo">{ <span>Vanshika Singla</span> }</p>
+                <p>Passionate about building technology that is both useful and intuitive.</p>
+            </div>
+            <div class="footer-contact">
+                <p class="footer-contact-title">Contact Me</p>
+                <div class="footer-social">
+                    <a href="https://linkedin.com/in/vanshika-singla-406709344" target="_blank" rel="noreferrer"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:vanshikasingla0512@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://github.com/vanshikasingla419" target="_blank" rel="noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="footer-copy">Made with 💙 by Vanshika Singla, © 2026 All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with your Public Key
+        (function() {
+            // REPLACE 'YOUR_PUBLIC_KEY' WITH YOUR ACTUAL PUBLIC KEY FROM EMAILJS
+            emailjs.init({
+              publicKey: "5rJ6NuLgabeW5j-RN",
+            });
+        })();
+
+        // Listen for the form to be submitted
+        document.getElementById('portfolio-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevents the page from refreshing
+
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = 'Sending...'; // Change button text while sending
+
+            // REPLACE THESE WITH YOUR ACTUAL SERVICE ID AND TEMPLATE ID
+            const serviceID = 'service_gwdnehq';
+            const templateID = 'template_vrnjc7q';
+
+            // Send the form data
+            emailjs.sendForm(serviceID, templateID, this)
+                .then(() => {
+                    btn.innerText = 'Send Message';
+                    alert('Message sent successfully! I will get back to you soon.');
+                    this.reset(); // Clear the form fields
+                }, (err) => {
+                    btn.innerText = 'Send Message';
+                    alert('Oops! Something went wrong. Please try again.');
+                    console.log(JSON.stringify(err));
+                });
+        });
+    </script>
+
+</body>
+</html>

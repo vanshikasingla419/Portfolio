@@ -1,0 +1,266 @@
+/* Activities page specific styles */
+#activities-hero {
+    max-width: 900px;
+    margin: 0 auto 4rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+#activities-hero .gradient-text {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.activities-intro {
+    color: var(--text-secondary);
+    max-width: 750px;
+    margin: 1.5rem auto 0;
+    line-height: 1.85;
+    font-size: 1.05rem;
+}
+
+.activities-container {
+    display: grid;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+}
+
+.activity-card {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    padding: 2.4rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(56, 189, 248, 0.3);
+    box-shadow: 0 30px 80px rgba(56, 189, 248, 0.12);
+}
+
+.competitive-card {
+    border-left: 4px solid #38bdf8;
+}
+
+.cybersecurity-card {
+    border-left: 4px solid #a855f7;
+}
+
+.hackathon-card {
+    border-left: 4px solid #06b6d4;
+}
+
+.activity-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 1.8rem;
+}
+
+.activity-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+}
+
+.activity-info h2 {
+    color: var(--text-primary);
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+}
+
+.activity-subtitle {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.activity-details {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.activity-details > p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Competitive Programming Profiles */
+.programming-profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.1));
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.profile-link:hover {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.2));
+    border-color: #38bdf8;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.15);
+    transform: translateY(-2px);
+}
+
+.profile-link i {
+    font-size: 1rem;
+}
+
+/* Achievement List */
+.achievement-list {
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.achievement-item {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 1.2rem;
+    align-items: flex-start;
+}
+
+.achievement-year {
+    color: var(--accent-color);
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.achievement-text {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.achievement-text strong {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .activities-container {
+        padding: 0 24px 60px;
+    }
+
+    .activity-card {
+        padding: 2rem;
+    }
+
+    .activity-header {
+        gap: 1.2rem;
+    }
+
+    .activity-icon {
+        font-size: 2.2rem;
+    }
+
+    .activity-info h2 {
+        font-size: 1.4rem;
+    }
+
+    .achievement-item {
+        grid-template-columns: 80px 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .activities-container {
+        padding: 0 16px 40px;
+    }
+
+    .activity-card {
+        padding: 1.6rem;
+    }
+
+    .activity-header {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+
+    .activity-icon {
+        font-size: 2rem;
+    }
+
+    .activity-info h2 {
+        font-size: 1.3rem;
+    }
+
+    .programming-profiles {
+        flex-direction: column;
+    }
+
+    .profile-link {
+        width: 100%;
+        justify-content: center;
+        padding: 0.9rem 1.2rem;
+    }
+
+    .achievement-item {
+        grid-template-columns: 1fr;
+        gap: 0.4rem;
+    }
+
+    .achievement-year {
+        font-size: 0.8rem;
+    }
+
+    .achievement-text {
+        font-size: 0.9rem;
+    }
+
+    .achievement-list {
+        padding: 1.2rem;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+    #activities-hero {
+        margin-bottom: 3rem;
+    }
+
+    .activities-intro {
+        font-size: 0.95rem;
+    }
+
+    .activity-card {
+        padding: 1.4rem;
+    }
+
+    .activity-details > p {
+        font-size: 0.9rem;
+    }
+
+    .profile-link {
+        font-size: 0.85rem;
+        padding: 0.7rem 1rem;
+    }
+}
